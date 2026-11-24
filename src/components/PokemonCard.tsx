@@ -3,7 +3,6 @@ import {
   Card,
   CardActionArea,
   CardContent,
-  CardMedia,
   Chip,
   Typography,
 } from "@mui/material";
@@ -42,31 +41,63 @@ export default function PokemonCard({ pokemon }: Props) {
     pokemon.sprites.front_default ??
     "";
 
+  const primaryType = pokemon.types[0]?.type.name ?? "normal";
+  const typeColor = TYPE_COLORS[primaryType] ?? "#777";
+
   return (
     <Card
       sx={{
+        height: "100%",
         transition: "transform 0.18s, box-shadow 0.18s",
         "&:hover": {
-          transform: "translateY(-4px)",
-          boxShadow: 6,
+          transform: "translateY(-5px)",
+          boxShadow: `0 8px 24px ${typeColor}50`,
         },
       }}
     >
-      <CardActionArea component={Link} to={`/pokemon/${pokemon.id}`}>
-        <CardMedia
-          component="img"
-          height="160"
-          image={image}
-          alt={pokemon.name}
-          sx={{ objectFit: "contain", p: 1, bgcolor: "action.hover" }}
+      <CardActionArea component={Link} to={`/pokemon/${pokemon.id}`} sx={{ height: "100%" }}>
+        {/* Faixa colorida do tipo no topo */}
+        <Box
+          sx={{
+            height: 6,
+            bgcolor: typeColor,
+            transition: "height 0.18s",
+            ".MuiCard-root:hover &": { height: 8 },
+          }}
         />
-        <CardContent>
-          <Typography variant="caption" color="text.secondary">
+
+        {/* Imagem com fundo suave do tipo */}
+        <Box
+          sx={{
+            bgcolor: `${typeColor}18`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            height: 150,
+            transition: "background-color 0.3s",
+          }}
+        >
+          <Box
+            component="img"
+            src={image}
+            alt={pokemon.name}
+            sx={{
+              height: 130,
+              width: 130,
+              objectFit: "contain",
+              transition: "transform 0.3s ease",
+              ".MuiCard-root:hover &": { transform: "scale(1.08)" },
+            }}
+          />
+        </Box>
+
+        <CardContent sx={{ pt: 1.5 }}>
+          <Typography variant="caption" color="text.secondary" fontWeight={500}>
             #{String(pokemon.id).padStart(3, "0")}
           </Typography>
           <Typography
-            variant="h6"
-            sx={{ textTransform: "capitalize", fontWeight: 600, mb: 1 }}
+            variant="subtitle1"
+            sx={{ textTransform: "capitalize", fontWeight: 700, lineHeight: 1.2, mb: 1 }}
           >
             {pokemon.name}
           </Typography>
@@ -83,7 +114,8 @@ export default function PokemonCard({ pokemon }: Props) {
                   bgcolor: TYPE_COLORS[type.name] ?? "#777",
                   color: "#fff",
                   fontWeight: 600,
-                  fontSize: "0.7rem",
+                  fontSize: "0.65rem",
+                  height: 20,
                 }}
               />
             ))}
