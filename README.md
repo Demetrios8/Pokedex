@@ -7,7 +7,9 @@ Aplicação web para consultar Pokémon, visualizar suas características e pesq
 ## Integrantes
 
 Demetrios Alejandro Tavares Barbosa
-
+Pedro Jorge Romero
+Keitel Werner Cavalcanti Costa Hartel Filho
+Gabriel Mendes Palha
 
 ## Páginas
 
