@@ -10,7 +10,8 @@ Aplicação web para consultar Pokémon, visualizar suas características e pesq
 - Pedro Jorge Romero
 - Keitel Werner Cavalcanti Costa Hartel Filho
 - Gabriel Mendes Palha
-
+- Joalis Batista de Souza
+- 
 ## Páginas
 
 - **Home:** lista de Pokémon com busca por nome ou número
