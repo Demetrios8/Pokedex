@@ -11,7 +11,7 @@ Aplicação web para consultar Pokémon, visualizar suas características e pesq
 - Keitel Werner Cavalcanti Costa Hartel Filho
 - Gabriel Mendes Palha
 - Joalis Batista de Souza
-- 
+- Emmanuel Kleber Ramos Pessoa
 ## Páginas
 
 - **Home:** lista de Pokémon com busca por nome ou número
