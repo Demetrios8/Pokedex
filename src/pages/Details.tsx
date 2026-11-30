@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
-// ⚠️ CONFIRMAR estes caminhos/exports com o que existe no repositório.
+
 import { getPokemon, getErrorMessage } from '../services/pokemonService';
 import type { Pokemon } from '../types/pokemon';
 import Loading from '../components/Loading';

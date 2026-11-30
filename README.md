@@ -35,7 +35,6 @@ Aplicação web para consultar Pokémon, visualizar suas características e pesq
 - Tipos TypeScript da API
 - Instância Axios configurada
 - Componentes de carregamento, erro e estado vazio
-- Páginas e arquivos TODO para o desenvolvimento do grupo
 
 ## Estrutura de pastas
 
