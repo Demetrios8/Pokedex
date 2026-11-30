@@ -53,13 +53,13 @@ export default function PokemonCard({ pokemon }: Props) {
           sx={{ objectFit: "contain", p: 2, pt: 3 }}
         />
         <CardContent sx={{ flexGrow: 1, pt: 1 }}>
-          <Typography variant="caption" color="text.secondary" fontWeight={600}>
+          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
             {formattedId}
           </Typography>
           <Typography variant="h6" sx={{ textTransform: "capitalize", mb: 1 }}>
             {pokemon.name}
           </Typography>
-          <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
+          <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap" }}>
             {pokemon.types.map((item) => (
               <TypeBadge key={item.type.name} type={item.type.name} />
             ))}
