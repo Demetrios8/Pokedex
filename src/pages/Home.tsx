@@ -9,6 +9,8 @@ import { getErrorMessage, getPokemon, getPokemonList } from "../services/pokemon
 import type { Pokemon } from "../types/pokemon";
 
 const PAGE_SIZE = 20;
+// Limite das 3 primeiras gerações: Kanto (#1-#151), Johto (#152-#251) e Hoenn (#252-#386)
+const MAX_POKEMON = 386;
 
 interface SearchResult {
   query: string;
@@ -59,8 +61,13 @@ export default function Home() {
   useEffect(() => {
     let cancelled = false;
     const offset = (page - 1) * PAGE_SIZE;
+    const limit = Math.min(PAGE_SIZE, Math.max(0, MAX_POKEMON - offset));
 
-    getPokemonList(PAGE_SIZE, offset)
+    if (limit === 0) {
+      return;
+    }
+
+    getPokemonList(limit, offset)
       .then(async (listData) => {
         const detailedPokemons = await Promise.all(
           listData.results.map((item) => getPokemon(item.name))
@@ -70,7 +77,7 @@ export default function Home() {
             page,
             retryCount: listRetryCount,
             pokemons: detailedPokemons,
-            totalCount: listData.count,
+            totalCount: Math.min(listData.count, MAX_POKEMON),
             error: null,
           });
         }
